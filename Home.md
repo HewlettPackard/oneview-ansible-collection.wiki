@@ -8,6 +8,13 @@ HPE OneView makes it simple to deploy and manage today’s complex hybrid cloud 
 
 The HPE OneView Ansible Collection uses the new distribution format collection, introduced by the Ansible Collections distribution format (i.e. Ansible v.2.10), Ansible content includes Playbooks, Roles and Plugins. 
 
+The HPE OneView Ansible Collection includes
+
+* [roles](https://github.com/HewlettPackard/oneview-ansible-collection/tree/master/roles/)
+* [modules](https://github.com/HewlettPackard/oneview-ansible-collection/tree/master/plugins/modules)
+* [sample playbooks](https://github.com/HewlettPackard/oneview-ansible-collection/tree/master/playbooks)
+* [module_utils](https://github.com/HewlettPackard/oneview-ansible-collection/tree/master/plugins/module_utils)
+
 You can find the latest supported HPE OneView Ansible Collection SDK [here](https://github.com/HewlettPackard/oneview-ansible-collection/releases/latest)
 
 ***
@@ -41,7 +48,7 @@ ansible-galaxy collection build .
 ansible-galaxy collection install <tar_file>
 ```
 
-### 2. nstall dependency packages
+### 2. Install dependency packages
     
   ```bash
   pip install -r requirements.txt
@@ -57,7 +64,7 @@ That's it. If you would like to modify any role, simply modify role and re-run t
 
 # Configuration
 
-#### Using a JSON Configuration File
+### Using a JSON Configuration File
 
 To use the HPE OneView collection, you can store the configuration in a JSON file. This file is used to define the
 settings, which will be used on the OneView appliance connection, like hostname, username, and password. Here's an
@@ -97,7 +104,7 @@ The configuration file path must be provided for all of the roles `config` argum
 
 Once you have defined the config variables, you can run the roles.
 
-#### Parameters in roles
+### Parameters in roles
 
 The another way is to pass in your HPE OneView credentials to your tasks is through explicit specification on the task.
 
@@ -124,7 +131,7 @@ Setting `no_log: true` is highly recommended in this case, as the credentials ar
 
 ### Setting your OneView version
 
-The Ansible modules for HPE OneView support the API endpoints for HPE OneView 4.20, 5.00, 5.20, 5.30, 5.40, 5.50
+The Ansible modules for HPE OneView support the API endpoints for HPE OneView 5.30, 5.40, 5.50, 5.60
 
 The current `default` HPE OneView version will pick the OneView appliance version.
 
@@ -143,12 +150,10 @@ If this property is not specified, it will fall back to default value.
 
 The API list is as follows:
 
-- HPE OneView 4.20 API version: `1000`
-- HPE OneView 5.00 API version: `1200`
-- HPE OneView 5.20 API version: `1600`
 - HPE OneView 5.30 API version: `1800`
 - HPE OneView 5.40 API version: `2000`
 - HPE OneView 5.50 API version: `2200`
+- HPE OneView 5.60 API version: `2400`
 
 ### HPE Synergy Image Streamer
 
@@ -166,9 +171,7 @@ OR using the Environment variable:
 export ONEVIEWSDK_IMAGE_STREAMER_IP='100.100.100.100'
 ```
 
-### Usage
-
-Playbooks
+### Usage of Playbooks
 
 To use a module from HPE OneView collection, please reference the full namespace, collection name, and modules name that you want to use:
 
@@ -188,6 +191,59 @@ Run the above created playbooks as shown below.
 ```bash   
 ansible-playbook example_collection.yml
 ```
+***
+
+# Getting Help - How can I get help & support
+
+Are you running into a road block? Have an issue with unexpected behavior? Feel free to open a new issue on the [issue tracker](https://github.com/HewlettPackard/oneview-ansible-collection/issues)
+
+When creating an issue, recommend providing the following and any additional information which would help address quicker.
+
+> ### Scenario/Intent
+> [What you are trying to achieve but can't?]
+> ### Environment Details
+> - **OneView SDK Version:** [Version of this SDK for which you are encountering the issue]
+> - **OneView Appliance Version:** [Version of the OneView appliance you're interacting with]
+> - **OneView Client API Version:** [API version of your client object]
+> - **Python Version:** [Version of Python in your environment]
+> - **Platform:** [OS distribution and release version]
+> ### Steps to Reproduce
+> [What are the complete steps needed to do in order to reproduce your problem?]
+> ### Expected Result
+> [What do you *expect* to happen after taking the steps above?]
+> ### Actual Result
+> [What *actually* happens after the steps above? Include error output or a link to a gist.]
+
+***
+
+# Additional Resources
+
+### SDKs for HPE OneView 
+
+* [HPE OneView PowerShell Library](https://github.com/HewlettPackard/POSH-HPEOneView)
+* [HPE OneView Chef Library](https://github.com/HewlettPackard/oneview-chef)
+* [HPE OneView PythonLibrary](https://github.com/HewlettPackard/oneview-python)
+* [HPE OneView Ruby Library](https://github.com/HewlettPackard/oneview-sdk-ruby)
+* [HPE OneView Go Language Library](https://github.com/HewlettPackard/oneview-golang)
+* [HPE OneView Terraform Library](https://github.com/HewlettPackard/terraform-provider-oneview)
+* [HPE OneView Ansible Module](https://github.com/HewlettPackard/oneview-ansible)
+* [HPE OneView Ansible Collection](https://github.com/HewlettPackard/oneview-ansible-collection)
+
+### HPE OneView Documentation on the HPE Enterprise Information Library
+
+* [HPE OneView Release Notes](http://hpe.com/info/OneView/docs)
+* [HPE OneView Support Matrix](http://hpe.com/info/OneView/docs)
+* [HPE OneView Installation Guide](http://hpe.com/info/OneView/docs)
+* [HPE OneView User Guide](http://hpe.com/info/OneView/docs)
+* [HPE OneView Online Help](http://hpe.com/info/OneView/docs)
+* [HPE OneView REST API Reference](http://hpe.com/info/OneView/docs)
+* [HPE OneView Firmware Management White Paper](http://hpe.com/info/OneView/docs)
+* [HPE OneView Deployment and Management White Paper](http://hpe.com/info/OneView/docs)
+
+### HPE OneView Community
+* [HPE OneView Community Forums](http://hpe.com/info/oneviewcommunity)
+
+Learn more about HPE OneView at [hpe.com/info/oneview](hpe.com/info/oneview)
 
 ## License
 
@@ -199,16 +255,3 @@ This project is licensed under the Apache 2.0 license. Please see the [LICENSE](
 
 **Feature Requests:** If you have a need that is not met by the current implementation, please let us know (via a new issue).
 This feedback is crucial for us to deliver a useful product. Do not assume that we have already thought of everything, because we assure you that is not the case.
-
-## Features
-
-The HPE.Oneview collection includes
-[roles](https://github.com/HewlettPackard/oneview-ansible-collection/tree/master/roles/),
-[modules](https://github.com/HewlettPackard/oneview-ansible-collection/tree/master/plugins/modules),
-[sample playbooks](https://github.com/HewlettPackard/oneview-ansible-collection/tree/master/playbooks),
-[module_utils](https://github.com/HewlettPackard/oneview-ansible-collection/tree/master/plugins/module_utils)
-
-
-## Copyright
-
-© Copyright 2020 Hewlett Packard Enterprise Development LP
