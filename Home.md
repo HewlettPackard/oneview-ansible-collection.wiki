@@ -6,7 +6,11 @@ The HPE OneView Ansible Collection library provides to manage HPE OneView using 
 
 HPE OneView makes it simple to deploy and manage today’s complex hybrid cloud infrastructure. HPE OneView can help you transform your data center to software-defined, and it supports HPE’s broad portfolio of servers, storage, and networking solutions, ensuring the simple and automated management of your hybrid infrastructure. Software-defined intelligence enables a template-driven approach for deploying, provisioning, updating, and integrating compute, storage, and networking infrastructure.
 
-The HPE OneView Ansible Collection uses the new distribution format collection, introduced by the Ansible Collections distribution format (i.e. Ansible v.2.10), Ansible content includes Playbooks, Roles and Plugins. Ansible Collections introduce:
+The HPE OneView Ansible Collection uses the new distribution format collection, introduced by the Ansible Collections distribution format (i.e. Ansible v.2.10), Ansible content includes Playbooks, Roles and Plugins. 
+
+You can find the latest supported HPE OneView Ansible Collection SDK [here](https://github.com/HewlettPackard/oneview-ansible-collection/releases/latest)
+
+***
 
 # Installation
 
@@ -16,7 +20,7 @@ The HPE OneView Ansible Collection uses the new distribution format collection, 
  - python >= 2.7.9
  - [HPE OneView Python SDK](https://pypi.org/project/hpeOneView/)
 
-To install HPE OneView collection hosted in Galaxy
+## To install HPE OneView collection hosted in Galaxy
 
 ```bash
 ansible-galaxy collection install hpe.oneview
@@ -27,7 +31,9 @@ To upgrade to the latest version of HPE OneView:
 ```bash
 ansible-galaxy collection install hpe.oneview --force
 ```
-To install HPE OneView collection from GitHub
+## To install HPE OneView collection from GitHub
+
+### 1. Clone the repository
 ```bash
 git clone https://github.com/HewlettPackard/oneview-ansible-collection.git
 cd oneview-ansible-collection
@@ -35,12 +41,13 @@ ansible-galaxy collection build .
 ansible-galaxy collection install <tar_file>
 ```
 
-To install dependency packages
+### 2. nstall dependency packages
     
   ```bash
   pip install -r requirements.txt
   ```
-To install HPE OneView collection from Docker Image
+
+## To install HPE OneView collection from Docker Image
 
 ```bash
 docker build -t oneview-ansible-collections .
@@ -48,7 +55,7 @@ docker run -it --rm -v (pwd)/:/root/oneview-ansible-collections oneview-ansible-
 ```
 That's it. If you would like to modify any role, simply modify role and re-run the image.
 
-###  OneViewClient Configuration
+# Configuration
 
 #### Using a JSON Configuration File
 
