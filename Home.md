@@ -6,7 +6,7 @@ The HPE OneView Ansible Collection library provides to manage HPE OneView using 
 
 HPE OneView makes it simple to deploy and manage today’s complex hybrid cloud infrastructure. HPE OneView can help you transform your data center to software-defined, and it supports HPE’s broad portfolio of servers, storage, and networking solutions, ensuring the simple and automated management of your hybrid infrastructure. Software-defined intelligence enables a template-driven approach for deploying, provisioning, updating, and integrating compute, storage, and networking infrastructure.
 
-The HPE OneView Ansible Collection uses the new distribution format collection, introduced by the Ansible Collections distribution format (i.e. Ansible v.2.10), Ansible content includes Playbooks, Roles and Plugins. 
+The HPE OneView Ansible Collection uses the new distribution format collection, introduced by the Ansible Collections distribution format (i.e. Ansible v.2.9), Ansible content includes Playbooks, Roles and Plugins. 
 
 The HPE OneView Ansible Collection includes
 
@@ -23,7 +23,7 @@ You can find the latest supported HPE OneView Ansible Collection SDK [here](http
 
 ## Requirements
 
- - Ansible >= 2.10
+ - Ansible >= 2.9
  - python >= 2.7.9
  - [HPE OneView Python SDK](https://pypi.org/project/hpeOneView/)
 
@@ -78,7 +78,7 @@ example:
     "authLoginDomain": "",
     "password": "<password>"
   },
-  "api_version": 2200
+  "api_version": 2400
 }
 ```
 
@@ -116,7 +116,7 @@ This option allows the parameters `hostname`, `username`, `password`, `api_versi
     hostname: <hostname>
     username: <username>
     password: <password>
-    api_version: 2200
+    api_version: 2400
     state: present
     data:
       name: "{{ network_name }}"
@@ -138,12 +138,12 @@ The current `default` HPE OneView version will pick the OneView appliance versio
 To use a different API, you must set the API version together with your credentials, either using the JSON configuration:
 
 ```json
-"api_version": 2200
+"api_version": 2400
 ```
 OR using the Environment variable:
 
 ```bash
-export ONEVIEWSDK_API_VERSION='2200'
+export ONEVIEWSDK_API_VERSION='2400'
 ```
 
 If this property is not specified, it will fall back to default value.
